@@ -1,0 +1,48 @@
+require 'main.scripts.luamodules.sound'
+
+function init(self)
+	gui.set_render_order(1)
+	msg.post('.', 'acquire_input_focus')
+end
+
+local function pause()
+	play_sound('click')
+	msg.post('pause#pause', 'show_pause')
+	msg.post('.', 'release_input_focus')
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function update(self, dt)
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	-- pause
+	if message_id == hash('hide_pause') then
+		msg.post('.', 'acquire_input_focus')
+	end
+end
+
+function on_input(self, action_id, action)
+	local pauseButton = gui.get_node('pauseButton')
+	if action_id == hash('touch') and action.pressed then 
+		if gui.pick_node(pauseButton, action.x, action.y) then 
+			pause()
+		end
+	elseif (action_id == hash('escape') and action.pressed) then
+		pause()
+	end
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

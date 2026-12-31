@@ -1,0 +1,108 @@
+require 'main.scripts.luamodules.sound'
+require 'main.scripts.luamodules.render'
+local collection = require 'main.scripts.luamodules.current_collection'
+
+local function take_damage()
+	print('PLAYER : Lose Health')
+	msg.post('/level_gui#level_gui', 'TAKE_DAMAGE')
+end
+
+function init(self)
+
+	msg.post('.', 'acquire_input_focus')
+
+	self.dir = vmath.vector3()
+	self.speed = 120
+	--self.speed = 300
+	self.action_screen = vmath.vector3()
+	--msg.post('camera#camera', 'disable')
+end
+
+function final(self)
+	-- 
+end
+
+function update(self, dt)
+-- movement 
+	if vmath.length_sqr(self.dir) > 1 then
+		self.dir = vmath.normalize(self.dir)
+	end
+	local pos = go.get_position(id)
+	local newpos = pos + self.dir *dt *self.speed 
+	go.set_position(newpos)
+	self.dir = vmath.vector3()
+
+-- head rotation
+	local player_coords = go.get_position()
+	local mouse_x, mouse_y = screen_to_world(self.action_screen.x, self.action_screen.y, 1, 'camera#camera')
+	local mouse_coords = vmath.vector3(mouse_x, mouse_y, 1)
+	local angle = math.atan2(player_coords.x - mouse_coords.x , mouse_coords.y - player_coords.y)
+	local quat = vmath.quat_rotation_z(angle)
+	go.set_rotation(quat)
+end
+
+function on_message(self, message_id, message, sender)
+-- wall collisions
+	if message_id == hash("contact_point_response") then
+-- if the player is hitting tiles with collision group walls or exit, set the position of the player to the normal + the distance projected in the object 
+		if message.other_group == hash('walls') then
+			local correction = go.get_position() + message.normal * message.distance
+			go.set_position(correction)
+		end
+		-- ammo pack
+	elseif message_id == hash('trigger_response') then
+
+		if message.enter and message.other_group == hash('ammo_pack') then
+			msg.post('level_gui#level_gui', 'ammo_pack_enter')
+			msg.post('input_controller#bullet_controller', 'ammo_pack_enter', { id = message.other_id })
+
+		elseif message.enter and message.other_group == hash('medkit') then 
+			msg.post('level_gui#level_gui', 'medkit_enter')
+			msg.post('input_controller#bullet_controller', 'medkit_enter', { id = message.other_id })
+
+		elseif message.enter and message.other_group == hash('endz') then
+			msg.post('level_gui#level_gui', 'endz_enter')
+			msg.post('input_controller#bullet_controller', 'endz_enter')
+			--msg.post('proxy:/controller#controller', 'show_level1p2')
+
+		elseif message.other_group == hash('ammo_pack') and not message.enter then
+			msg.post('level_gui#level_gui', 'ammo_pack_leave')
+			msg.post('input_controller#bullet_controller', 'ammo_pack_leave')
+
+		elseif message.other_group == hash('medkit') and not message.enter then
+			msg.post('level_gui#level_gui', 'medkit_leave')
+			msg.post('input_controller#bullet_controller', 'medkit_leave')
+
+		elseif message.other_group == hash('endz') and not message.enter then 
+			msg.post('level_gui#level_gui', 'endz_leave')
+			msg.post('input_controller#bullet_controller', 'endz_leave')
+		end
+
+	elseif message_id == hash('TAKE_DAMAGE') then 
+		take_damage()
+	end
+end
+
+function on_input(self, action_id, action)
+
+	if action_id == hash('key_w') then 
+		self.dir.y = 1 
+	elseif action_id == hash('key_s') then 
+		self.dir.y = -1
+	elseif action_id == hash('key_a') then 
+		self.dir.x = -1
+	elseif action_id == hash('key_d') then 
+		self.dir.x = 1
+	end
+
+	if action.x and action.y then
+		self.action_screen.x = action.screen_x
+		self.action_screen.y = action.screen_y
+	end
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

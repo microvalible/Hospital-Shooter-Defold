@@ -1,0 +1,201 @@
+script: "/main/scripts/menuscript.gui_script"
+fonts {
+  name: "whoaskssatan"
+  font: "/main/assets/fonts/whoaskssatan.font"
+}
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+fonts {
+  name: "default"
+  font: "/builtins/fonts/default.font"
+}
+textures {
+  name: "backgrounds"
+  texture: "/main/assets/textures/backgrounds.atlas"
+}
+nodes {
+  position {
+    x: 101.0
+    y: 276.0
+  }
+  scale {
+    x: 0.542858
+    y: 0.541552
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "playbox"
+  adjust_mode: ADJUST_MODE_ZOOM
+  layer: "button"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    y: -9.0
+  }
+  scale {
+    y: 1.4
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.949
+    y: 0.949
+    z: 0.949
+  }
+  type: TYPE_TEXT
+  text: "PLAY\n"
+  ""
+  font: "leander"
+  id: "text"
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "playbox"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 131.0
+    y: 190.0
+  }
+  scale {
+    x: 0.828137
+    y: 0.51618
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "settingsbox"
+  adjust_mode: ADJUST_MODE_ZOOM
+  layer: "button"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 2.427918
+    y: -8.823761
+  }
+  scale {
+    x: 0.550975
+    y: 1.468591
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "SETTINGS"
+  font: "leander"
+  id: "settings"
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "settingsbox"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 50.0
+    y: 567.0
+  }
+  scale {
+    x: 0.771331
+    y: 0.797099
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "HOSPITAL SURVIVOR "
+  font: "whoaskssatan"
+  id: "title"
+  pivot: PIVOT_W
+  adjust_mode: ADJUST_MODE_ZOOM
+  layer: "button"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 91.0
+    y: 108.0
+  }
+  scale {
+    x: 0.428137
+    y: 0.51618
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "exitbox"
+  adjust_mode: ADJUST_MODE_ZOOM
+  layer: "button"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: -1.574309
+    y: -8.823761
+  }
+  scale {
+    x: 1.050975
+    y: 1.468591
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "EXIT\n"
+  ""
+  font: "leander"
+  id: "exit"
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "exitbox"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 528.0
+    y: 291.0
+  }
+  scale {
+    x: 0.338019
+    y: 0.326819
+    z: 0.756
+  }
+  type: TYPE_BOX
+  texture: "backgrounds/homescreen"
+  id: "background"
+  adjust_mode: ADJUST_MODE_STRETCH
+  layer: "background"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+layers {
+  name: "background"
+}
+layers {
+  name: "button"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

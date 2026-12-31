@@ -1,0 +1,52 @@
+require 'main.scripts.luamodules.sound'
+
+function init(self)
+	msg.post('.', 'acquire_input_focus')
+	play_sound('music')
+	self.music = true
+	self.sfx = true
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash('play_click') then
+		sound.play("#click", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_music') then
+		sound.play("#backgroundmusic", { gain = 0.5, pan = 0 })
+	elseif message_id == hash('play_gunsound') then
+		sound.play("#gunsound", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_gun_reload') then
+		sound.play("#gun_reload", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_ammo_pickup') then
+		sound.play("#ammo_pickup", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_correct') then
+		sound.play("#correct", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_incorrect') then
+		sound.play("#incorrect", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_openingdoor') then
+		sound.play("#openingdoor", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_game_over') then
+		sound.play("#game_over", { gain = 2.0, pan = 0 })
+	elseif message_id == hash('play_zombie_kill') then
+		sound.play("#zombie_kill", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_medkit') then
+		sound.play("#medkit", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_zombie_damage') then
+		sound.play("#zombie_damage", { gain = 1.0, pan = 0 })
+	elseif message_id == hash('play_player_damage') then
+		sound.play("#player_damage", { gain = 1.0, pan = 0 })
+
+		-- settings
+		-- when menu is unloaded receive setting states
+	elseif message_id == hash('sound_states') then
+		self.music = message.music 
+		self.sfx = message.sfx 
+		-- print('music: ' .. tostring(self.music) .. ' ' .. 'sfx: ' .. tostring(self.sfx))
+
+		-- when menu becomes enabled (can now take messages) post the old setting states
+	elseif message_id == hash('menu_enabled') then 
+		msg.post('menu:/settings#settings', 'returned_sound_states', {
+			music = self.music, 
+			sfx = self.sfx 
+		})
+	end
+end

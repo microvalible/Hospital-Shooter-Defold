@@ -1,0 +1,27 @@
+script: "/main/scripts/fade_to_black.gui_script"
+nodes {
+  position {
+    x: 476.0
+    y: 321.0
+  }
+  scale {
+    x: 4.865447
+    y: 6.412985
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "screen"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

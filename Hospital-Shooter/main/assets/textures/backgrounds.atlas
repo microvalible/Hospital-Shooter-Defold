@@ -1,0 +1,10 @@
+images {
+  image: "/main/assets/images/non_level/placeholder.png"
+}
+images {
+  image: "/main/assets/images/non_level/homescreen.JPG"
+}
+images {
+  image: "/main/assets/images/level/p2background.png"
+}
+extrude_borders: 2

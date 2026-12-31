@@ -1,0 +1,10 @@
+name: "proxy"
+instances {
+  id: "controller"
+  prototype: "/main/game_objects/controller.go"
+}
+instances {
+  id: "sound"
+  prototype: "/main/game_objects/sound.go"
+}
+scale_along_z: 0

@@ -1,0 +1,180 @@
+local pathfind = require('main.scripts.luamodules.ASTAR2')
+local collection = require('main.scripts.luamodules.current_collection')
+
+local current_map = nil
+local TILE_SIZE = 32
+local map_width = 0 
+local map_height = 0 
+local x_bottom = 0 
+
+local start_x = 2
+local start_y = 2 
+local end_x = 14
+local end_y = 2
+
+local status = 0 
+local path  = {}
+
+local map_id = 0
+
+
+
+-- Converts screen position to tile coordinates
+local function screen_to_coords(pos)
+	return math.floor(pos.x / TILE_SIZE) + 1, math.floor(pos.y / TILE_SIZE) + 1
+end
+
+-- Converts tile coordinates to screen position
+local function coords_to_screen(x, y)
+	return vmath.vector3((x - 1) * TILE_SIZE + TILE_SIZE / 2, (y - 1) * TILE_SIZE + TILE_SIZE / 2, 0)
+end
+
+local maps = {
+	{
+		id = 'level1:/level1map#level1', 
+		map = {}
+
+	}, 
+	
+	{
+		id = 'level1:/level1map#level2', 
+		map = {}
+
+	}, 
+	
+	--[[{
+		id = 'level3:/level3map#level3', 
+		map = {}
+
+	}, ]]--
+}
+
+function init(self)
+	self.current_path = {}
+	local tile             = 0
+	local direction        = astar.DIRECTION_EIGHT
+	local allocate         = 0
+	local typical_adjacent = 8
+	local use_cache        = true -- Optional. Default is true
+	local use_zero         = false -- Optional. Default is false = 1 based
+	local flip_map         = false -- Optional. Default is false
+	local costs            = {
+		[1] = {
+			1.0, -- E
+			1.0, -- N
+			1.0, -- W
+			1.0, -- S
+			1.41, -- NE
+			1.41, -- NW
+			1.41, -- SW
+			1.41 -- SE
+		}
+	}
+
+	for _, map in ipairs(maps) do
+		x_bottom, y_bottom, map_width, map_height = tilemap.get_bounds(map.id)
+
+		for y = 1, map_height do
+			for x = 1, map_width do
+				tile = tilemap.get_tile(map.id, hash("floor"), x, y)
+				table.insert(map.map, tile)
+			end
+		end
+
+		-- Setup Astar per map
+		allocate = map_width * map_height
+		map.map_id = astar.new_map_id()
+		astar.setup(map_width, map_height, direction, allocate, typical_adjacent, use_cache, use_zero, flip_map, map.map_id)
+		astar.set_map(map.map, map.map_id)
+		astar.set_costs(costs, map.map_id)
+	end
+
+	-- which map 
+	
+	
+	if collection.current_collection == 'level_1' then 
+		current_map = 1
+		local map = maps[1]
+		map_id = map.map_id 
+		msg.post('level1:/level1map#level2', 'disable')
+		print('map', map_id)
+	elseif collection.current_collection == 'level_2' then 
+		current_map = 2
+	elseif collection.current_collection == 'level_3' then 
+		current_map = 3
+	end
+end
+
+
+function final(self)
+	-- Add finalization code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function update(self, dt)
+	local zombie_pos = go.get_position()
+	local player_pos = go.get_position('player')
+
+	local zombie_x, zombie_y = screen_to_coords(zombie_pos)
+	local player_x, player_y = screen_to_coords(player_pos)
+
+
+	local status, _, _, path = astar.solve(zombie_x, zombie_y, player_x, player_y, map_id)
+
+	if status == astar.SOLVED then
+		for i = 1, #path - 1 do
+			local tile_a = path[i]
+			local tile_b = path[i + 1]
+			local line_start = utils.tile_to_screen(tile_a.x, tile_a.y, 0.1, TILE_SIZE)
+			local line_end = utils.tile_to_screen(tile_b.x, tile_b.y, 0.1, TILE_SIZE)
+
+			msg.post("@render:", "draw_line", { start_point = line_start, end_point = line_end, color = vmath.vector4(1, 1, 1, 1)})
+		end
+	elseif status == astar.NO_SOLUTION then
+		print("NO_SOLUTION")
+	elseif status == astar.START_END_SAME then
+		print("START_END_SAME")
+	end
+
+	
+end
+
+function late_update(self, dt)
+	-- This function is called at the end of update cycle but before render
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function fixed_update(self, dt)
+	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
+	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
+	-- Physics section of game.project
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	-- Add message-handling code here
+	-- Learn more: https://defold.com/manuals/message-passing/
+	-- Remove this function if not needed
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here. The game object this script is attached to
+	-- must have acquired input focus:
+	--
+	--    msg.post(".", "acquire_input_focus")
+	--
+	-- All mapped input bindings will be received. Mouse and touch input will
+	-- be received regardless of where on the screen it happened.
+	-- Learn more: https://defold.com/manuals/input/
+	-- Remove this function if not needed
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

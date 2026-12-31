@@ -1,0 +1,166 @@
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+nodes {
+  position {
+    x: 479.0
+    y: 320.0
+  }
+  scale {
+    x: 4.823828
+    y: 6.416975
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    y: 6.700977
+  }
+  scale {
+    x: 0.617209
+    y: 0.685201
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "background"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 37.071423
+  }
+  scale {
+    x: 0.208895
+    y: 0.16263
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Text here\n"
+  "\n"
+  ""
+  font: "leander"
+  id: "settings"
+  parent: "background"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: -34.284065
+  }
+  scale {
+    x: 0.617209
+    y: 0.095566
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "goBackButton"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 100.173485
+    y: -4.892012
+  }
+  scale {
+    x: 0.324859
+    y: 1.194747
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Exit to Main Menu\n"
+  "\n"
+  "\n"
+  "\n"
+  ""
+  font: "leander"
+  id: "text1"
+  parent: "goBackButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: -34.284065
+  }
+  scale {
+    x: 0.309132
+    y: 0.095566
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "goBackButton1"
+  pivot: PIVOT_W
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "<text>"
+  id: "text"
+  parent: "goBackButton1"
+  inherit_alpha: true
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "box"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

@@ -1,0 +1,199 @@
+--modules
+require 'main.scripts.luamodules.sound'
+local collection = require 'main.scripts.luamodules.current_collection'
+local score = require 'main.scripts.luamodules.SCORE'
+
+-- have the same lives and question script for separate part 2 guis 
+
+-- check if the node layer is correct or incorrect
+local function check_if_correct(self, node)
+-- send the id of the node that was pressed to the message script 
+	local id = gui.get_id(node)
+
+	if gui.get_layer(node) == hash('incorrect1') then 
+		msg.post('#', 'incorrect', {incorrect_node = id})
+	elseif gui.get_layer(node) == hash('correct1') then 
+		msg.post('#', 'correct', {correct_node = id})
+	elseif gui.get_layer(node) == hash('incorrect2') then 
+		msg.post('#', 'incorrect', {incorrect_node = id})
+	elseif gui.get_layer(node) == hash('correct2') then 
+		msg.post('#', 'correct', {correct_node = id})
+	end
+end
+
+-- show question2 after getting question1 correct
+local function question2(self)
+	gui.set_enabled(gui.get_node('question1'), false)
+	gui.set_enabled(gui.get_node('question2'), true)
+end
+
+-- what happens when the correct answer is pressed depending on the question
+local function correct(self, node)
+	if self.current_question == 1 then 
+		self.current_question = 2 
+		score.add_score(10)
+		play_sound('correct')
+		--ensure no other buttons can be pressed 
+		self.enabled = false
+		--make green
+		gui.set_color(node, vmath.vector3(0.33, 0.84, 0.33))
+		
+		timer.delay(3.5, false, function()
+			question2()
+			self.enabled = true
+		end)
+
+	elseif self.current_question == 2 then 
+		play_sound('correct')
+		score.add_score(10)
+		self.enabled = false
+		gui.set_color(node, vmath.vector3(0.33, 0.84, 0.33))
+		
+		
+		timer.delay(2.5, false, function()
+			msg.post('blackscreen', 'fade_in')
+			-- game over screen 
+		end)
+		timer.delay(5, false, function()
+			msg.post('proxy:/controller#controller', 'show_win_screen')
+		end)
+
+	end
+end
+
+local function color_change_incorrect(self, question)
+	-- separate tables depending on the question
+	
+	local table1 = {'button1', 'button2', 'button3', 'button4'}
+	local table2 = {'button5', 'button6', 'button7'}
+	
+	if question == 1 then 
+		for i,v in ipairs(table1) do 
+			-- get the layer of the node, if first index == 'c' do green else do red
+			local node = gui.get_node(v)
+			-- check if correct/incorrect
+			local id = tostring(gui.get_layer(node))
+			-- string.sub gets rid of the hash and square brackets on the end 
+			if string.sub(id, 8, #id-2) == 'correct' then 
+				--green
+				gui.set_color(node, vmath.vector3(0.33, 0.84, 0.33))
+			elseif string.sub(id, 8, #id-2) == 'incorrect' then 
+				-- red
+				gui.set_color(node, vmath.vector3(1, 0, 0))
+			end
+		end
+		
+	elseif question == 2 then 
+		for i,v in ipairs(table2) do 
+			-- get the layer of the node, if first index == 'c' do green else do red
+			local node = gui.get_node(v)
+			local id = tostring(gui.get_layer(node))
+
+			if string.sub(id, 8, #id-2) == 'correct' then 
+				gui.set_color(node, vmath.vector3(0.33, 0.84, 0.33))
+			elseif string.sub(id, 8, #id-2) == 'incorrect' then 
+				gui.set_color(node, vmath.vector3(1, 0, 0))
+			end
+		end
+	end
+end
+
+local function incorrect(self, node)
+	print('you are incorrect')
+	self.lives = self.lives - 1
+	msg.post('lives#lives', 'lost_life', {lives_left = self.lives})
+	
+	if self.lives <= 0 then
+		play_sound('incorrect')
+		print('you lost!')
+		self.enabled = false
+		-- show correct answer
+		color_change_incorrect(self, self.current_question)
+
+		timer.delay(2.5, false, function()
+			print('gameover')
+			play_sound('game_over')
+			msg.post('blackscreen', 'fade_in')
+			-- game over screen 
+		end)
+		timer.delay(5, false, function()
+			msg.post('proxy:/controller#controller', 'show_game_over')
+		end)
+		
+	else -- if the player still has lives left make the clicked node red 
+		play_sound('incorrect')
+		gui.set_color(node, vmath.vector3(1, 0, 0))
+	end
+end
+
+function init(self)
+	msg.post('.', 'acquire_input_focus')
+
+	gui.set_render_order(2)
+	gui.set_enabled(gui.get_node('question2'), false)
+
+	self.lives = 2
+	self.current_question = 1 
+	-- flags input without hiding it 
+	self.enabled = true 
+end
+
+
+function on_message(self, message_id, message, sender)
+	
+	if message_id == hash('correct') then 
+		local correct_node = message.correct_node
+		local node = gui.get_node(correct_node)
+
+		correct(self, node)
+
+	elseif message_id == hash('incorrect') then 
+		local incorrect_node = message.incorrect_node
+		local node = gui.get_node(incorrect_node)
+
+		incorrect(self, node)
+	end
+end
+
+function on_input(self, action_id, action)
+
+	local button1 = gui.get_node('button1')
+	local button2 = gui.get_node('button2')
+	local button3 = gui.get_node('button3')
+	local button4 = gui.get_node('button4')
+	local button5 = gui.get_node('button5')
+	local button6 = gui.get_node('button6')
+	local button7 = gui.get_node('button7')
+
+	
+	local question1 = gui.get_node('question1')
+	local question2 = gui.get_node('question2')
+
+	if action_id == hash('touch') and action.pressed and self.enabled then 
+		-- question 1 
+		if gui.pick_node(button1, action.x, action.y) and gui.is_enabled(question1, true) then
+			check_if_correct(self, button1)
+			play_sound('click')
+		elseif gui.pick_node(button2, action.x, action.y) and gui.is_enabled(question1, true) then
+			check_if_correct(self, button2)
+			play_sound('click')
+		elseif gui.pick_node(button3, action.x, action.y) and gui.is_enabled(question1, true) then
+			check_if_correct(self, button3)
+			play_sound('click')
+		elseif gui.pick_node(button4, action.x, action.y) and gui.is_enabled(question1, true) then
+			check_if_correct(self, button4)
+			play_sound('click')
+
+		-- question 2 
+		elseif gui.pick_node(button5, action.x, action.y) and gui.is_enabled(question2, true) then
+			check_if_correct(self, button5)
+			play_sound('click')
+		elseif gui.pick_node(button6, action.x, action.y) and gui.is_enabled(question2, true) then
+			check_if_correct(self, button6)
+			play_sound('click')
+		elseif gui.pick_node(button7, action.x, action.y) and gui.is_enabled(question2, true) then
+			check_if_correct(self, button7)
+			play_sound('click')
+		end
+	end
+end

@@ -1,0 +1,46 @@
+-- uses lua modules to play sounds easily 
+require "main.scripts.luamodules.sound"
+local collection = require 'main.scripts.luamodules.current_collection'
+local score = require 'main.scripts.luamodules.SCORE'
+
+local function disable()
+	msg.post('.', 'release_input_focus')
+end
+
+local function enable()
+	msg.post('.', 'acquire_input_focus')
+end
+
+function init(self)
+	enable()
+	collection.current_collection = 'menu'
+	score.reset_score()
+end
+
+function on_input(self, action_id, action)
+	if action_id == hash('touch') and action.pressed then
+		local playbutton = gui.get_node('playbox')
+		local settingsbutton = gui.get_node('settingsbox')
+		local exitbutton = gui.get_node('exitbox')
+		if gui.pick_node(playbutton, action.x, action.y) then
+			-- uses lua module function
+			play_sound('click')
+			msg.post('proxy:/controller', 'show_levelselection')
+		-- settings 
+		elseif gui.pick_node(settingsbutton, action.x, action.y) then
+			play_sound('click')
+			-- send message to show settings 
+			msg.post('settings#settings', 'show_settings') 
+			disable()
+		--quit
+		elseif gui.pick_node(exitbutton, action.x, action.y) then
+			msg.post("@system:", "exit", {code = 0})
+		end
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash('hid_settings') then 
+		enable()
+	end
+end

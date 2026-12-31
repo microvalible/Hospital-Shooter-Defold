@@ -1,0 +1,134 @@
+require 'main.scripts.luamodules.sound'
+local SCORE = require 'main.scripts.luamodules.SCORE'
+
+function init(self)
+	msg.post('.', 'acquire_input_focus')
+	gui.set_visible(gui.get_node('interaction_indicator'), false)
+-- ammo 
+	self.loaded_ammo = 25
+	self.total_ammo = 200
+	self.has_ammo = true
+	self.ammo_pack = false
+	self.medkit = false
+	self.health = 100 
+	
+end
+
+local function pause()
+	play_sound('click')
+	msg.post('pause#pause', 'show_pause')
+	msg.post('cursor#cursor', 'show_pause')
+	msg.post('.', 'release_input_focus')
+	
+	defos.set_cursor_visible(true)
+end
+
+function on_input(self, action_id, action)
+	local pauseButton = gui.get_node('pauseButton')
+	
+	if (action_id == hash('touch') and action.pressed) then
+		if gui.pick_node(pauseButton, action.x, action.y) then
+			pause()
+		end
+	elseif (action_id == hash('escape') and action.pressed) then
+		pause()
+	end
+end
+
+function on_message(self, message_id, message, sender)
+-- pause
+	if message_id == hash('hide_pause') then
+		msg.post('.', 'acquire_input_focus')
+		defos.set_cursor_visible(false)
+
+-- ammo
+
+	elseif message_id == hash('bullet_fired') then 
+-- check if there is ammo before firing 
+		if self.loaded_ammo > 0 then 
+			self.loaded_ammo = self.loaded_ammo - 1 
+		elseif self.loaded_ammo == 0 and self.total_ammo > 0 then
+			timer.delay(1.5, false, function()
+				self.loaded_ammo = 25
+				self.total_ammo = self.total_ammo - 25
+				self.has_ammo = true 
+				print('PLAYER_HAS_AMMO')
+			end)
+		end
+
+	elseif message_id == hash('ammo_pack_enter') then 
+		self.ammo_pack = true
+	elseif message_id == hash('ammo_pack_leave') then 
+		self.ammo_pack = false
+	elseif message_id == hash('ammo_pack_used') then
+		SCORE.add_score(10)
+		self.total_ammo = 200
+		self.loaded_ammo = 25
+		self.ammo_pack = false
+
+	elseif message_id == hash('medkit_enter') then 
+		self.medkit = true
+	elseif message_id == hash('medkit_leave') then 
+		self.medkit = false
+	elseif message_id == hash('medkit_used') then
+		SCORE.add_score(10)
+		if self.health < 60 then 
+			self.health = self.health + 40 
+		else
+			self.health = 100
+		end
+		self.medkit = false
+
+	elseif message_id == hash('endz_enter') then 
+		self.endz = true
+	elseif message_id == hash('endz_leave') then 
+		self.endz = false
+		
+	elseif message_id == hash('TAKE_DAMAGE') then 
+		play_sound('player_damage')
+		self.health = self.health - 5
+
+		if self.health == 0 then 
+			msg.post('player', 'release_input_focus')	
+			-- GAME OVER 	
+			msg.post('blackscreen', 'fade_in')
+			timer.delay(5, false, function()
+				msg.post('proxy:/controller#controller', 'show_game_over')
+			end)
+		elseif self.health < 0 then 
+			self.health = 0 
+		end
+	end
+end
+
+function final(self)
+	defos.set_cursor_visible(true)
+end
+
+function update(self, dt)
+
+-- change once instead of every frame 
+	if self.loaded_ammo == 0 and self.has_ammo then 
+		--msg.post('input_controller#input_controller', 'no_ammo')
+		print('NO_PLAYER_AMMO')
+		self.has_ammo = false
+	end
+
+-- set ammo, score and health  on level gui
+	local score = gui.get_node('score')
+	local loaded_ammo = gui.get_node('loaded_ammo')
+	local total_ammo = gui.get_node('total_ammo')
+	local health = gui.get_node('health')
+	gui.set_text(loaded_ammo, self.loaded_ammo)
+	gui.set_text(total_ammo, self.total_ammo)
+	gui.set_text(health, self.health)
+	gui.set_text(score, SCORE.current_score)
+
+	-- ammo pack
+	if self.ammo_pack or self.medkit or self.endz then 
+		gui.set_visible(gui.get_node('interaction_indicator'), true)
+	else
+		gui.set_visible(gui.get_node('interaction_indicator'), false)
+	end
+end
+	

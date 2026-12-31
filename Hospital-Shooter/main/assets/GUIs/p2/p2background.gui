@@ -1,0 +1,39 @@
+script: "/main/scripts/p2background.gui_script"
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  position {
+    x: 479.0
+    y: 320.0
+  }
+  scale {
+    x: 4.835538
+    y: 6.401174
+    z: 2.84
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  scale {
+    x: 0.203465
+    y: 0.147181
+  }
+  type: TYPE_BOX
+  texture: "gui/p2background"
+  id: "box"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

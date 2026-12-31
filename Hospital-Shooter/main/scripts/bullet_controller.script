@@ -1,0 +1,144 @@
+require 'main.scripts.luamodules.sound'
+local collection = require 'main.scripts.luamodules.current_collection'
+
+function init(self)
+	msg.post('.', 'acquire_input_focus')
+	self.timepressed = 0
+	self.loaded_ammo = 25
+	self.total_ammo = 200 
+	self.health = 100
+	self.can_shoot = true
+	self.ammo_pack = false
+	self.medkit = false
+	self.ammo_pack_id = nil
+	self.medkit_id = nil
+	self.endz = false
+	
+end
+
+function on_input(self, action_id, action)
+	if action_id == hash('touch') and action.pressed and self.can_shoot then
+		if self.loaded_ammo > 0 then
+			msg.post('.', 'bullet_fired')
+			msg.post('level_gui#level_gui', 'bullet_fired')
+			self.loaded_ammo = self.loaded_ammo - 1 
+		elseif self.loaded_ammo == 0 and self.total_ammo > 0 then
+			msg.post('level_gui#level_gui', 'bullet_fired')
+			self.can_shoot = false
+			msg.post('cursor#cursor', 'reloading')
+			play_sound('gun_reload')
+			timer.delay(1.5, false, function()
+				self.loaded_ammo = 25
+				self.total_ammo = self.total_ammo - 25
+				self.can_shoot = true
+			end)
+		end
+	elseif action_id == hash('key_e') and action.pressed then 
+
+		if self.ammo_pack then 
+
+			if self.total_ammo ~= 200 or self.loaded_ammo ~= 25 then 
+				self.total_ammo = 200
+				self.loaded_ammo = 25 
+				msg.post('level_gui#level_gui','ammo_pack_used')
+				play_sound('ammo_pickup')
+				go.delete(self.ammo_pack_id)
+				self.ammo_pack = false
+			end
+
+		elseif self.medkit then 
+			msg.post('level_gui#level_gui','medkit_used')
+			go.delete(self.medkit_id)
+			play_sound('medkit')
+			self.medkit = false
+			
+
+		elseif self.endz then
+			-- fade transition
+			msg.post('blackscreen#fadetoblack', 'fade_in')
+			play_sound('openingdoor')
+			timer.delay(1.7, false, function()
+
+				if collection.current_collection == 'level_1' then
+					msg.post('proxy:/controller', 'show_level1p2')
+
+					collection.current_collection = 'level1p2'
+				elseif collection.current_collection == 'level_2' then 
+					msg.post('proxy:/controller', 'show_level2p2')
+
+					collection.current_collection = 'level2p2'
+				elseif collection.current_collection == 'level_3' then 
+					msg.post('proxy:/controller', 'show_level3p2')
+					collection.current_collection = 'level3p2'
+				end
+
+			end)
+			 
+			
+		end
+	end
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function update(self, dt)
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function late_update(self, dt)
+	-- This function is called at the end of update cycle but before render
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function fixed_update(self, dt)
+	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
+	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
+	-- Physics section of game.project
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash('bullet_fired') then
+		self.timepressed = socket.gettime()
+		if socket.gettime() - self.timepressed < 0.015 then
+			local rotation = vmath.rotate(go.get_rotation('player'), vmath.vector3(0,7,-0.5))
+			factory.create('#bulletfactory', go.get_position('player') +rotation )
+		end
+
+-- ammo pack 
+		
+	elseif message_id == hash('ammo_pack_enter') then
+		self.ammo_pack = true 
+		self.ammo_pack_id = message.id
+	elseif message_id == hash('ammo_pack_leave') then
+		self.ammo_pack = false
+
+	elseif message_id == hash('medkit_enter') then 
+		self.medkit = true 
+		self.medkit_id = message.id 
+	elseif message_id == hash('medkit_leave') then 
+		self.medkit = false
+
+	elseif message_id == hash('endz_enter') then 
+		self.endz = true 
+	elseif message_id == hash('endz_leave') then 
+		self.endz = false
+	end
+end
+
+
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

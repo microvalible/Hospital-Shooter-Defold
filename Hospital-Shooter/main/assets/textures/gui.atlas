@@ -1,0 +1,46 @@
+images {
+  image: "/main/assets/images/non_level/Arrow.png"
+}
+images {
+  image: "/main/assets/images/non_level/iloveimg-resized/rectangleborder.png"
+}
+images {
+  image: "/main/assets/images/non_level/iloveimg-resized/goHome.png"
+}
+images {
+  image: "/main/assets/images/non_level/iloveimg-resized/squareBorder.png"
+}
+images {
+  image: "/main/assets/images/non_level/iloveimg-resized/crossedBorder.png"
+}
+images {
+  image: "/main/assets/images/non_level/pausebutton.png"
+}
+images {
+  image: "/main/assets/images/level/vignette.png"
+}
+images {
+  image: "/main/assets/images/level/plus.png"
+}
+images {
+  image: "/main/assets/images/level/blur.png"
+}
+images {
+  image: "/main/assets/images/level/pause.PNG"
+}
+images {
+  image: "/main/assets/images/level/p2background.png"
+}
+images {
+  image: "/main/assets/images/level/heart.png"
+}
+images {
+  image: "/main/assets/images/level/teacher.png"
+}
+images {
+  image: "/main/assets/images/level/fake_blind1.png"
+}
+images {
+  image: "/main/assets/images/level/fake_firefighter1.png"
+}
+extrude_borders: 2

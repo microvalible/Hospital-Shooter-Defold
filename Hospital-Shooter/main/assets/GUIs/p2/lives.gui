@@ -1,0 +1,63 @@
+script: "/main/scripts/lives.gui_script"
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  position {
+    x: 485.0
+    y: 321.0
+  }
+  scale {
+    x: 4.75547
+    y: 6.413431
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "box"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: -91.47361
+    y: 41.943226
+  }
+  scale {
+    x: 0.018723
+    y: 0.013154
+  }
+  type: TYPE_BOX
+  texture: "gui/heart"
+  id: "life1"
+  parent: "box"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -76.75372
+    y: 41.94323
+  }
+  scale {
+    x: 0.018723
+    y: 0.013154
+  }
+  color {
+    x: 0.949
+    y: 0.949
+    z: 0.949
+  }
+  type: TYPE_BOX
+  texture: "gui/heart"
+  id: "life2"
+  parent: "box"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

@@ -1,0 +1,385 @@
+script: "/main/scripts/level_gui.gui_script"
+fonts {
+  name: "butler"
+  font: "/main/assets/fonts/butler.font"
+}
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+fonts {
+  name: "default"
+  font: "/builtins/fonts/default.font"
+}
+fonts {
+  name: "whoaskssatan"
+  font: "/main/assets/fonts/whoaskssatan.font"
+}
+fonts {
+  name: "digital"
+  font: "/main/assets/fonts/digital.font"
+}
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  position {
+    x: 479.0
+    y: 320.0
+  }
+  scale {
+    x: 4.787555
+    y: 6.432881
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "rootnode"
+  layer: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  scale {
+    x: 0.164975
+    y: 0.137269
+  }
+  type: TYPE_BOX
+  blend_mode: BLEND_MODE_MULT
+  texture: "gui/vignette"
+  id: "vignette"
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "rootnode"
+  layer: "rootnode"
+  inherit_alpha: true
+  alpha: 0.55
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -90.02507
+    y: -41.66096
+  }
+  scale {
+    x: -0.149797
+    y: 0.102974
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  texture: "gui/plus"
+  id: "plus"
+  parent: "rootnode"
+  inherit_alpha: true
+  alpha: 0.7
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -80.207954
+    y: -40.883705
+  }
+  scale {
+    x: 0.308994
+    y: 0.201976
+  }
+  size {
+    x: 106.0
+    y: 38.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "100\n"
+  ""
+  font: "digital"
+  id: "health"
+  pivot: PIVOT_W
+  outline {
+    x: 0.114
+    y: 0.118
+    z: 0.133
+  }
+  parent: "rootnode"
+  layer: "buttons"
+  inherit_alpha: true
+  alpha: 0.7
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+  text_tracking: 2.0E-9
+}
+nodes {
+  position {
+    x: -98.17119
+    y: 43.99273
+  }
+  scale {
+    x: 0.151652
+    y: 0.132001
+  }
+  size {
+    x: 106.0
+    y: 38.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "SCORE:\n"
+  ""
+  font: "digital"
+  id: "text2"
+  pivot: PIVOT_W
+  outline {
+    x: 0.114
+    y: 0.118
+    z: 0.133
+  }
+  parent: "rootnode"
+  layer: "buttons"
+  inherit_alpha: true
+  alpha: 0.7
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+  text_tracking: 2.0E-9
+}
+nodes {
+  position {
+    x: -72.06183
+    y: 43.99273
+  }
+  scale {
+    x: 0.170222
+    y: 0.136448
+  }
+  size {
+    x: 37.0
+    y: 38.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "0\n"
+  "\n"
+  ""
+  font: "digital"
+  id: "score"
+  pivot: PIVOT_W
+  outline {
+    x: 0.114
+    y: 0.118
+    z: 0.133
+  }
+  parent: "rootnode"
+  layer: "buttons"
+  inherit_alpha: true
+  alpha: 0.7
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+  text_tracking: 2.0E-9
+}
+nodes {
+  position {
+    x: 77.28371
+    y: -38.86284
+  }
+  scale {
+    x: -0.030188
+    y: 0.01545
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  blend_mode: BLEND_MODE_MULT
+  texture: "gui/blur"
+  id: "background"
+  parent: "rootnode"
+  inherit_alpha: true
+  alpha: 0.32
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 74.56834
+    y: -33.422043
+  }
+  scale {
+    x: 0.176922
+    y: 0.152685
+    z: 0.88
+  }
+  size {
+    x: 106.0
+    y: 38.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "25\n"
+  ""
+  font: "digital"
+  id: "loaded_ammo"
+  pivot: PIVOT_E
+  outline {
+    x: 0.114
+    y: 0.118
+    z: 0.133
+  }
+  parent: "rootnode"
+  layer: "buttons"
+  inherit_alpha: true
+  alpha: 0.7
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+  text_tracking: 2.0E-9
+}
+nodes {
+  position {
+    x: 76.03046
+    y: -37.93013
+  }
+  rotation {
+    z: 16.959
+  }
+  scale {
+    x: 0.10986
+    y: 0.003451
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "line"
+  parent: "rootnode"
+  inherit_alpha: true
+  alpha: 0.7
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 76.03046
+    y: -41.505512
+  }
+  scale {
+    x: 0.172619
+    y: 0.153628
+    z: 0.88
+  }
+  size {
+    x: 106.0
+    y: 38.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "200\n"
+  ""
+  font: "digital"
+  id: "total_ammo"
+  pivot: PIVOT_W
+  outline {
+    x: 0.114
+    y: 0.118
+    z: 0.133
+  }
+  parent: "rootnode"
+  layer: "buttons"
+  inherit_alpha: true
+  alpha: 0.7
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+  text_tracking: 2.0E-9
+}
+nodes {
+  position {
+    y: 29.691208
+  }
+  scale {
+    x: 0.109489
+    y: 0.115774
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Press E to interact \n"
+  ""
+  font: "leander"
+  id: "interaction_indicator"
+  parent: "rootnode"
+  inherit_alpha: true
+  alpha: 0.8
+}
+nodes {
+  position {
+    x: 915.0
+    y: 597.0
+  }
+  scale {
+    x: 0.252654
+    y: 0.475815
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "pauseButton"
+  layer: "buttons"
+  inherit_alpha: true
+  alpha: 0.8
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  scale {
+    x: 0.399579
+    y: 0.19656
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  texture: "gui/pausebutton"
+  id: "texture"
+  parent: "pauseButton"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+layers {
+  name: "rootnode"
+}
+layers {
+  name: "buttons"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

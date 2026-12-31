@@ -1,0 +1,117 @@
+local tile_size = 32
+local speed = 115
+local AStar = require "main.scripts.luamodules.ASTAR"
+local collection = require 'main.scripts.luamodules.current_collection'
+require 'main.scripts.luamodules.render'
+
+-- Converts screen position to tile coordinates
+local function screen_to_coords(pos)
+	return math.floor(pos.x / tile_size) + 1, math.floor(pos.y / tile_size) + 1
+end
+
+-- Converts tile coordinates to screen position
+local function coords_to_screen(x, y)
+	return vmath.vector3((x - 1) * tile_size + tile_size / 2, (y - 1) * tile_size + tile_size / 2, 0)
+end
+
+function init(self)
+	
+	--print(collection.current_collection)
+	-- decide the current map 
+	local current_map = nil
+	if collection.current_collection == 'level_1' then 
+		current_map = 'level1:/level1map#level1' 
+	elseif collection.current_collection == 'level_2' then 
+		current_map = 'level2:/level2map#level2' 
+	elseif collection.current_collection == 'level_3' then 
+		current_map = 'level3:/level3map#level3' 
+	end
+	
+	local x, y, map_width, map_height = tilemap.get_bounds(msg.url(current_map))
+	print('coords', x,y)
+	AStar.setup_astar(map_height, map_width, msg.url(current_map), hash('floor'))
+
+	self.target = nil
+	self.current_path = {}
+	self.target_index = 3
+
+	local map = {}
+	for y = 1, map_height do
+		for x = 1, map_width do
+			local tile = tilemap.get_tile(msg.url(current_map), hash("floor"), x, y)
+			if tile == 51 then
+				table.insert(map, 1)
+			else
+				table.insert(map, 0)
+			end
+		end
+	end
+
+	
+	-- Setup A* with tile information
+	local direction = astar.DIRECTION_EIGHT
+	local allocate = map_width * map_height
+	local typical_adjacent = 5
+	local cache = true
+	local use_zero = false
+	local flip_map = false
+	local map_id = astar.new_map_id()
+	astar.setup(map_width, map_height, direction, allocate, typical_adjacent, cache, use_zero, flip_map, map_id)
+	astar.set_map(map, map_id)
+
+	astar.print_map(map_id)
+
+	local costs = {
+		[1] = {
+			1.0, -- E
+			1.0, -- N
+			1.0, -- W
+			1.0, -- S
+			3.41, -- NE
+			3.41, -- NW
+			3.41, -- SW
+			3.41 -- SE
+		}
+	}
+
+	astar.set_costs(costs)
+end
+
+function update(self, dt)
+	-- always point to the player 
+	local player_pos = go.get_position("player")
+	local monster_pos = go.get_position()
+
+
+	local angle = math.atan2(monster_pos.x - player_pos.x , player_pos.y - monster_pos.y)
+	local quat = vmath.quat_rotation_z(angle)
+	go.set_rotation(quat)
+	
+	
+
+	local monster_x, monster_y = screen_to_coords(monster_pos)
+	local player_x, player_y = screen_to_coords(player_pos)
+
+	if not self.target or vmath.length(player_pos - self.target) > tile_size then
+		if not self.current_path or self.target_index >= 3 then
+			local path, _ = AStar.find_path(monster_x, monster_y, player_x, player_y)
+			if path and #path > 0 then
+				self.current_path = path
+				self.target_index = 1 
+				self.target = coords_to_screen(path[#path].x, path[#path].y)
+			end
+		end
+	end
+
+	if #self.current_path > 0 and self.target_index <= #self.current_path then
+		local next_tile = self.current_path[self.target_index]
+		local next_pos = coords_to_screen(next_tile.x, next_tile.y)
+
+		local direction = vmath.normalize(next_pos - monster_pos)
+		go.set_position(monster_pos + direction * speed * dt)
+
+		if vmath.length(monster_pos - next_pos) < 2 then
+			self.target_index = self.target_index + 1
+		end
+	end
+end

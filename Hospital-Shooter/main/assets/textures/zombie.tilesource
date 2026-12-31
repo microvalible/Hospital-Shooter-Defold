@@ -1,0 +1,65 @@
+image: "/main/assets/images/level/zombie.png"
+tile_width: 32
+tile_height: 32
+collision: "/main/assets/images/level/zombie.png"
+convex_hulls {
+  index: 0
+  count: 15
+  collision_group: ""
+}
+convex_hulls {
+  index: 15
+  count: 15
+  collision_group: ""
+}
+convex_hulls {
+  index: 30
+  count: 12
+  collision_group: ""
+}
+convex_hulls {
+  index: 42
+  count: 15
+  collision_group: ""
+}
+convex_hulls {
+  index: 57
+  count: 15
+  collision_group: ""
+}
+convex_hulls {
+  index: 72
+  count: 16
+  collision_group: ""
+}
+animations {
+  id: "1"
+  start_tile: 1
+  end_tile: 1
+}
+animations {
+  id: "2"
+  start_tile: 2
+  end_tile: 2
+}
+animations {
+  id: "3"
+  start_tile: 3
+  end_tile: 3
+}
+animations {
+  id: "4"
+  start_tile: 4
+  end_tile: 4
+}
+animations {
+  id: "5"
+  start_tile: 5
+  end_tile: 5
+}
+animations {
+  id: "6"
+  start_tile: 6
+  end_tile: 6
+}
+extrude_borders: 2

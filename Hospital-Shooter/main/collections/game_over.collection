@@ -1,0 +1,10 @@
+name: "game_over"
+instances {
+  id: "game_over"
+  prototype: "/main/game_objects/game_over.go"
+}
+instances {
+  id: "blackscreen"
+  prototype: "/main/game_objects/blackscreen.go"
+}
+scale_along_z: 0

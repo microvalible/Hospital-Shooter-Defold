@@ -1,0 +1,28 @@
+require 'main.scripts.luamodules.sound'
+
+function init(self)
+	msg.post('.', 'acquire_input_focus')
+	self.speed = 350
+	play_sound('gunsound')
+	-- set the rotation to be the same as the players
+	local player_rotation = go.get_rotation('player')
+	go.set_rotation(player_rotation)
+	go.set_scale(0.2)
+end
+
+function update(self, dt)
+-- every frame move a calculated distance from its previous position, moving constantly in the same direction
+	local rotation = go.get_rotation()
+	local distance = self.speed * dt 
+	local direction = vmath.rotate(rotation, vmath.vector3(0, distance, 0))
+	go.set_position(go.get_position() + direction)
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash('trigger_response') then
+		if message.other_group == hash('walls') or message.other_group == hash('zombie')then
+			-- delete when touching a wall
+			go.delete()
+		end
+	end
+end

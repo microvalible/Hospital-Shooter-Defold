@@ -1,0 +1,335 @@
+script: "/main/scripts/levelselection.gui_script"
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+fonts {
+  name: "whoaskssatan"
+  font: "/main/assets/fonts/whoaskssatan.font"
+}
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  position {
+    x: 481.0
+    y: 318.0
+  }
+  scale {
+    x: 4.826024
+    y: 6.410909
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "rootnode"
+  adjust_mode: ADJUST_MODE_STRETCH
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    y: 40.83551
+  }
+  scale {
+    x: 0.152239
+    y: 0.121095
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Level Selection\n"
+  ""
+  font: "leander"
+  id: "levelselectiontitle"
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "rootnode"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: -34.779064
+  }
+  scale {
+    x: 2.230675
+    y: 0.01
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "box"
+  parent: "levelselectiontitle"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -81.433495
+    y: 41.64776
+  }
+  scale {
+    x: 0.068787
+    y: 0.101349
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "goBackButton"
+  pivot: PIVOT_E
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -99.21578
+  }
+  scale {
+    x: 0.388775
+    y: 0.198343
+  }
+  type: TYPE_BOX
+  texture: "gui/goHome"
+  id: "gobacktexture"
+  parent: "goBackButton"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -31.196823
+  }
+  scale {
+    x: 0.230897
+    y: 0.148764
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "playButton"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 0.189037
+    y: 0.190853
+  }
+  type: TYPE_BOX
+  texture: "gui/rectangleborder"
+  id: "box1"
+  parent: "playButton"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -5.24267
+  }
+  scale {
+    x: 0.815954
+    y: 0.969904
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "PLAY\n"
+  ""
+  font: "leander"
+  id: "text3"
+  parent: "playButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: 4.52354
+  }
+  scale {
+    x: 0.143468
+    y: 0.214056
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "level2Button"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 0.393958
+    y: 0.192685
+  }
+  type: TYPE_BOX
+  texture: "gui/squareBorder"
+  id: "border"
+  parent: "level2Button"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 2.483816
+    y: 1.353223
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "2\n"
+  ""
+  font: "leander"
+  id: "text"
+  parent: "level2Button"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: -57.0
+    y: 4.52354
+  }
+  scale {
+    x: 0.143468
+    y: 0.214056
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "level1Button"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 0.393958
+    y: 0.192685
+  }
+  type: TYPE_BOX
+  texture: "gui/squareBorder"
+  id: "border1"
+  parent: "level1Button"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -2.888588
+  }
+  scale {
+    x: 2.483816
+    y: 1.353223
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "1\n"
+  ""
+  font: "leander"
+  id: "text1"
+  parent: "level1Button"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 57.0
+    y: 4.52354
+  }
+  scale {
+    x: 0.143468
+    y: 0.214056
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "level3Button"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 0.393958
+    y: 0.192685
+  }
+  type: TYPE_BOX
+  texture: "gui/squareBorder"
+  id: "border2"
+  parent: "level3Button"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -4.332881
+    y: 8.015778
+  }
+  scale {
+    x: 2.619178
+    y: 1.014816
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "3\n"
+  ""
+  font: "leander"
+  id: "text2"
+  parent: "level3Button"
+  inherit_alpha: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

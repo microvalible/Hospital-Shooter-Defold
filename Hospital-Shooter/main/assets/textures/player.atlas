@@ -1,0 +1,7 @@
+images {
+  image: "/main/assets/images/level/player.png"
+}
+images {
+  image: "/main/assets/images/level/bullet.png"
+}
+extrude_borders: 2

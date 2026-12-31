@@ -1,0 +1,454 @@
+script: "/main/scripts/question1.gui_script"
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  position {
+    x: 480.0
+    y: 322.0
+  }
+  scale {
+    x: 4.818182
+    y: 6.376183
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "question1"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 39.64151
+    y: 11.448855
+  }
+  scale {
+    x: 0.473254
+    y: 0.547643
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "description"
+  parent: "question1"
+  layer: "description"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -91.21911
+    y: 45.247936
+  }
+  scale {
+    x: 0.152288
+    y: 0.129286
+    z: 0.96
+  }
+  size {
+    x: 1152.0
+    y: 612.0
+  }
+  type: TYPE_TEXT
+  text: "dont shoot me; i know i look like a zombie but i just have a rare skin condition. it makes my skin extremely fragile. eating sharp food can even cause blisters in my throat, and my fingers are stuck together because theyve been teared so much they fused. i dont believe youre a doctor. if you can name my condition, then maybe ill consider leaving with you.\n"
+  ""
+  font: "leander"
+  id: "description_text"
+  pivot: PIVOT_NW
+  line_break: true
+  parent: "description"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 86.754715
+    y: -24.152378
+  }
+  scale {
+    x: 0.231413
+    y: 0.107693
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "button2"
+  pivot: PIVOT_E
+  parent: "question1"
+  layer: "incorrect1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -100.44933
+  }
+  scale {
+    x: 0.348471
+    y: 0.638422
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Atopic Dermatitis"
+  font: "leander"
+  id: "text2"
+  parent: "button2"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 38.39623
+    y: -24.152378
+  }
+  scale {
+    x: 0.231413
+    y: 0.107693
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "button1"
+  pivot: PIVOT_E
+  parent: "question1"
+  layer: "incorrect1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -100.44933
+  }
+  scale {
+    x: 0.44421
+    y: 0.702383
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Alopecia"
+  font: "leander"
+  id: "text1"
+  parent: "button1"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 86.754715
+    y: -37.95374
+  }
+  scale {
+    x: 0.231413
+    y: 0.107693
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "button4"
+  pivot: PIVOT_E
+  parent: "question1"
+  layer: "correct1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -100.44933
+  }
+  scale {
+    x: 0.290276
+    y: 0.613826
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Epidermolysis Bullosa"
+  font: "leander"
+  id: "text4"
+  parent: "button4"
+  layer: "incorrect1"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 38.39623
+    y: -37.95374
+  }
+  scale {
+    x: 0.231413
+    y: 0.107693
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "button3"
+  pivot: PIVOT_E
+  parent: "question1"
+  layer: "incorrect1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -100.44933
+  }
+  scale {
+    x: 0.428627
+    y: 0.686503
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Psoriasis"
+  font: "leander"
+  id: "text3"
+  parent: "button3"
+  inherit_alpha: true
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "question2"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 30.716984
+    y: -11.762521
+  }
+  scale {
+    x: 0.231413
+    y: 0.107693
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "button6"
+  pivot: PIVOT_E
+  parent: "question2"
+  layer: "incorrect2"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -100.44933
+  }
+  scale {
+    x: 0.414732
+    y: 0.862901
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Bandages"
+  font: "leander"
+  id: "text6"
+  parent: "button6"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 85.50944
+    y: 13.801363
+  }
+  scale {
+    x: 0.231413
+    y: 0.107693
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "button5"
+  pivot: PIVOT_E
+  parent: "question2"
+  layer: "correct2"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -100.44933
+  }
+  scale {
+    x: 0.266011
+    y: 0.559668
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Birch Bark Extract Gel"
+  font: "leander"
+  id: "text5"
+  parent: "button5"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 74.92453
+    y: -39.67891
+  }
+  scale {
+    x: 0.231413
+    y: 0.107693
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "button7"
+  pivot: PIVOT_E
+  parent: "question2"
+  layer: "incorrect2"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: -100.44933
+  }
+  scale {
+    x: 0.424788
+    y: 0.881373
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Vaccines\n"
+  ""
+  font: "leander"
+  id: "text7"
+  parent: "button7"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: -56.037735
+    y: -7.684848
+  }
+  scale {
+    x: 0.180723
+    y: 0.148689
+  }
+  type: TYPE_BOX
+  texture: "gui/fake_firefighter1"
+  id: "box"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+layers {
+  name: "rootnode"
+}
+layers {
+  name: "correct1"
+}
+layers {
+  name: "incorrect1"
+}
+layers {
+  name: "correct2"
+}
+layers {
+  name: "incorrect2"
+}
+layers {
+  name: "description"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

@@ -1,0 +1,61 @@
+local collection = require 'main.scripts.luamodules.current_collection'
+require 'main.scripts.luamodules.sound'
+
+local function tile_to_screen(tile_x, tile_y, z, tile_size, offset_x, offset_y)
+	offset_x = offset_x or 0
+	offset_y = offset_y or 0
+	local scrx = tile_size * (tile_x - 1) + tile_size / 2 + offset_x
+	local scry = tile_size * (tile_y - 1) + tile_size / 2 + offset_y
+	return vmath.vector3(scrx, scry, z)
+end
+
+local function screen_to_tile(x, y, tile_size)
+	return math.ceil(x / tile_size), math.ceil(y / tile_size)
+end
+
+-- spawn locations as tiles 
+local spawns1 = {
+	{ x = 50, y = 38}, 
+	{ x = 14, y = 38}, 
+	{ x = 54, y = 28}
+}
+
+local spawns2 = {
+	{ x = 59, y = 49},
+	{ x = 74, y = 5}, 
+	{ x = 14, y = 69}
+}
+
+local spawns3 = {
+	{x = 82, y = 29}, 
+	{x = 11, y = 5}, 
+	{x = 42, y = 82}
+}
+
+function init(self)
+	msg.post('.', 'acquire_input_focus')
+
+	self.TILE_SIZE = 32
+	self.spawns = {}
+	self.delay = 0 
+	self.repeating = true
+
+	if collection.current_collection == 'level_1' then 
+		self.spawns = spawns1
+		self.delay = 15
+	elseif collection.current_collection == 'level_2' then 
+		self.spawns = spawns2
+		self.delay = 13
+	elseif collection.current_collection == 'level_3' then 
+		self.spawns = spawns3
+		self.delay = 10 
+	end
+
+	factory.create('#factory', tile_to_screen(self.spawns[1].x , self.spawns[1].y, 0.2, self.TILE_SIZE))
+
+	-- every delay seconds , get a random spawn and create a zombie there.
+	self.timer = timer.delay(self.delay, self.repeating, function()
+		local spawn = math.random(3)
+		factory.create('#factory', tile_to_screen(self.spawns[spawn].x , self.spawns[spawn].y, 0.2, self.TILE_SIZE))
+	end)
+end

@@ -1,0 +1,6 @@
+name: "levelselection"
+instances {
+  id: "levelselectiongui"
+  prototype: "/main/game_objects/levelselectiongui.go"
+}
+scale_along_z: 0

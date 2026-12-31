@@ -1,0 +1,105 @@
+script: "/main/scripts/game_over.gui_script"
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  position {
+    x: 481.0
+    y: 325.0
+  }
+  scale {
+    x: 4.8362
+    y: 6.294732
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    y: -7.943149
+  }
+  scale {
+    x: 0.437138
+    y: 0.1004
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "game_over"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -4.746902
+  }
+  scale {
+    x: 0.196606
+    y: 0.955965
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "RETURN TO MAIN MENU\n"
+  ""
+  font: "leander"
+  id: "text"
+  parent: "game_over"
+  inherit_alpha: true
+}
+nodes {
+  scale {
+    x: 0.186962
+    y: 0.19779
+  }
+  type: TYPE_BOX
+  texture: "gui/rectangleborder"
+  id: "box2"
+  parent: "game_over"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 30.660559
+  }
+  scale {
+    x: 0.269314
+    y: 0.270103
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "GAME OVER\n"
+  ""
+  font: "leander"
+  id: "text1"
+  parent: "rootnode"
+  inherit_alpha: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

@@ -1,0 +1,4 @@
+font: "/main/assets/fonts/Butler_Black.ttf"
+material: "/builtins/fonts/font.material"
+size: 70
+characters: " !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"

@@ -1,0 +1,25 @@
+local collection = require 'main.scripts.luamodules.current_collection'
+
+function init(self)
+	gui.set_render_order(14)
+	gui.set_visible(gui.get_node('screen'), true)
+	msg.post('.', 'acquire_input_focus')
+	
+	local screen = gui.get_node('screen')
+	-- if level1, 2 or 3
+	if string.len(collection.current_collection) == 7 then 
+		gui.set_color(screen, vmath.vector4(0, 0, 0, 0)) -- node is fully transparent
+	else
+		gui.set_color(screen, vmath.vector4(0, 0, 0, 1)) -- node is fully opaque
+		gui.animate(screen, 'color', vmath.vector4(0,0,0,0), gui.EASING_LINEAR, 2, 1)
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	local screen = gui.get_node('screen')
+	if message_id == hash('fade_in') then 
+		
+		gui.set_color(screen, vmath.vector4(0, 0, 0, 0)) -- node is fully transparent
+		gui.animate(screen, 'color', vmath.vector4(0,0,0,1), gui.EASING_LINEAR, 1.5)
+	end
+end

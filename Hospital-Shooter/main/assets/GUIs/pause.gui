@@ -1,0 +1,160 @@
+script: "/main/scripts/pause.gui_script"
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  type: TYPE_TEMPLATE
+  id: "popupTemplate"
+  inherit_alpha: true
+  template: "/main/assets/GUIs/popupTemplate.gui"
+}
+nodes {
+  type: TYPE_BOX
+  id: "popupTemplate/rootnode"
+  parent: "popupTemplate"
+  template_node_child: true
+}
+nodes {
+  type: TYPE_BOX
+  id: "popupTemplate/background"
+  parent: "popupTemplate/rootnode"
+  template_node_child: true
+}
+nodes {
+  position {
+    y: 19.786585
+  }
+  scale {
+    x: 0.313751
+    y: 0.238111
+  }
+  type: TYPE_TEXT
+  text: "Game Paused\n"
+  "\n"
+  "\n"
+  ""
+  id: "popupTemplate/settings"
+  parent: "popupTemplate/background"
+  overridden_fields: 1
+  overridden_fields: 3
+  overridden_fields: 8
+  template_node_child: true
+}
+nodes {
+  position {
+    x: 31.510244
+    y: -34.284065
+  }
+  scale {
+    x: 0.302551
+    y: 0.095566
+  }
+  type: TYPE_BOX
+  id: "popupTemplate/goBackButton"
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "popupTemplate/rootnode"
+  overridden_fields: 1
+  overridden_fields: 3
+  overridden_fields: 14
+  overridden_fields: 17
+  template_node_child: true
+}
+nodes {
+  position {
+    x: -0.54911
+    y: -117.40829
+  }
+  scale {
+    x: 0.293068
+    y: 1.07528
+  }
+  size {
+    x: 250.0
+    y: 50.0
+  }
+  type: TYPE_TEXT
+  text: "Resume\n"
+  "\n"
+  "\n"
+  "\n"
+  ""
+  id: "popupTemplate/text1"
+  adjust_mode: ADJUST_MODE_ZOOM
+  parent: "popupTemplate/goBackButton"
+  overridden_fields: 1
+  overridden_fields: 3
+  overridden_fields: 4
+  overridden_fields: 8
+  overridden_fields: 17
+  template_node_child: true
+}
+nodes {
+  position {
+    x: -31.302938
+    y: -34.284065
+  }
+  scale {
+    x: 0.30214
+    y: 0.095566
+  }
+  type: TYPE_BOX
+  id: "popupTemplate/goBackButton1"
+  parent: "popupTemplate/rootnode"
+  overridden_fields: 1
+  overridden_fields: 3
+  overridden_fields: 14
+  template_node_child: true
+}
+nodes {
+  position {
+    x: -3.0E-6
+    y: -115.77761
+  }
+  scale {
+    x: 0.258597
+    y: 1.050962
+  }
+  size {
+    x: 700.0
+    y: 50.0
+  }
+  type: TYPE_TEXT
+  text: "Exit to Main Menu\n"
+  "\n"
+  "\n"
+  "\n"
+  ""
+  font: "leander"
+  id: "popupTemplate/text"
+  parent: "popupTemplate/goBackButton1"
+  overridden_fields: 1
+  overridden_fields: 3
+  overridden_fields: 4
+  overridden_fields: 8
+  overridden_fields: 10
+  template_node_child: true
+}
+nodes {
+  position {
+    y: 1.40253
+  }
+  scale {
+    x: 0.063193
+    y: 0.046132
+  }
+  type: TYPE_BOX
+  texture: "gui/pause"
+  id: "popupTemplate/box"
+  parent: "popupTemplate/rootnode"
+  overridden_fields: 1
+  overridden_fields: 3
+  overridden_fields: 9
+  template_node_child: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

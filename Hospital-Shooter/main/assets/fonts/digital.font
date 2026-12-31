@@ -1,0 +1,4 @@
+font: "/main/assets/fonts/digital-7.ttf"
+material: "/builtins/fonts/font.material"
+size: 64
+characters: " !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"

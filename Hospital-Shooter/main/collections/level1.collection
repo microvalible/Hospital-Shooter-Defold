@@ -1,0 +1,197 @@
+name: "level1"
+instances {
+  id: "level_gui"
+  prototype: "/main/game_objects/level_gui.go"
+  position {
+    z: 1.0
+  }
+}
+instances {
+  id: "pause"
+  prototype: "/main/game_objects/pause.go"
+  position {
+    z: 0.2
+  }
+}
+instances {
+  id: "cursor"
+  prototype: "/main/game_objects/cursor.go"
+  position {
+    z: 1.0
+  }
+  scale3 {
+    x: 0.306388
+    y: 0.298833
+  }
+}
+instances {
+  id: "player"
+  prototype: "/main/game_objects/player.go"
+  position {
+    x: 118.0
+    y: 134.0
+    z: 1.0
+  }
+  rotation {
+    z: -0.7274974
+    w: 0.68611044
+  }
+  scale3 {
+    x: 0.965641
+    y: 1.13214
+  }
+}
+instances {
+  id: "input_controller"
+  prototype: "/main/game_objects/input_controller.go"
+}
+instances {
+  id: "ammo_pack"
+  prototype: "/main/game_objects/ammo_pack.go"
+  position {
+    x: 81.0
+    y: 622.0
+    z: 0.1
+  }
+  rotation {
+    z: -0.70478016
+    w: 0.70942575
+  }
+  scale3 {
+    x: 0.403747
+    y: 0.475745
+  }
+}
+instances {
+  id: "ammo_pack1"
+  prototype: "/main/game_objects/ammo_pack.go"
+  position {
+    x: 1486.0
+    y: 1580.0
+    z: 0.1
+  }
+  rotation {
+    z: 0.0146340635
+    w: 0.9998929
+  }
+  scale3 {
+    x: 0.403747
+    y: 0.475745
+  }
+}
+instances {
+  id: "ammo_pack2"
+  prototype: "/main/game_objects/ammo_pack.go"
+  position {
+    x: 1199.0
+    y: 872.0
+    z: 0.1
+  }
+  rotation {
+    z: 0.7135937
+    w: 0.70055974
+  }
+  scale3 {
+    x: 0.403747
+    y: 0.475745
+  }
+}
+instances {
+  id: "exit_collision"
+  prototype: "/main/game_objects/exit_collision.go"
+  position {
+    x: 592.0
+    y: 2063.0
+    z: 1.0
+  }
+  scale3 {
+    x: 2.538615
+    y: 2.682261
+    z: 1.62
+  }
+}
+instances {
+  id: "blackscreen"
+  prototype: "/main/game_objects/blackscreen.go"
+  position {
+    z: 1.0
+  }
+}
+instances {
+  id: "level1map"
+  prototype: "/main/game_objects/level1map.go"
+}
+instances {
+  id: "dotfactory"
+  prototype: "/main/game_objects/dotfactory.go"
+}
+instances {
+  id: "zombiespawner"
+  prototype: "/main/game_objects/zombiespawner.go"
+}
+instances {
+  id: "medkit"
+  prototype: "/main/game_objects/medkit.go"
+  position {
+    x: 85.0
+    y: 702.0
+    z: 0.2
+  }
+  rotation {
+    z: 0.716333
+    w: 0.69775856
+  }
+}
+instances {
+  id: "medkit1"
+  prototype: "/main/game_objects/medkit.go"
+  position {
+    x: 1587.0
+    y: 1188.0
+    z: 0.2
+  }
+  rotation {
+    x: 5.549098E-16
+    y: -4.6287195E-16
+    z: 0.0028806727
+    w: 0.9999958
+  }
+}
+instances {
+  id: "medkit2"
+  prototype: "/main/game_objects/medkit.go"
+  position {
+    x: 1703.0
+    y: 924.0
+    z: 0.2
+  }
+  rotation {
+    x: 5.549098E-16
+    y: -4.6287195E-16
+    z: 0.0028806727
+    w: 0.9999958
+  }
+}
+scale_along_z: 0
+embedded_instances {
+  id: "camera"
+  data: "components {\n"
+  "  id: \"camera1\"\n"
+  "  component: \"/main/scripts/camera.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"camera\"\n"
+  "  type: \"camera\"\n"
+  "  data: \"aspect_ratio: 1.0\\n"
+  "fov: 0.7854\\n"
+  "near_z: -10000.0\\n"
+  "far_z: 1000.0\\n"
+  "orthographic_projection: 1\\n"
+  "orthographic_zoom: 3.6\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    z: 18.0
+  }
+}

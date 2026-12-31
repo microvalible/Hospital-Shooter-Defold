@@ -1,0 +1,37 @@
+[bootstrap]
+main_collection = /main/collections/proxy.collectionc
+render = /builtins/render/default.renderc
+
+[script]
+shared_state = 1
+
+[display]
+high_dpi = 1
+
+[android]
+input_method = HiddenInputField
+
+[html5]
+scale_mode = stretch
+
+[project]
+title = CSCoursework
+dependencies#0 = https://github.com/subsoap/defos/archive/refs/tags/v2.8.4.zip
+dependencies#1 = https://github.com/selimanac/defold-astar/archive/refs/heads/master.zip
+
+[graphics]
+default_texture_min_filter = nearest
+default_texture_mag_filter = nearest
+
+[tilemap]
+max_tile_count = 4096
+
+[collection_proxy]
+max_count = 64
+
+[collection]
+max_instances = 10000
+
+[sprite]
+max_count = 10000
+

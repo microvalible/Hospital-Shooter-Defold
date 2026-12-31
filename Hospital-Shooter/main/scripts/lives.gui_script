@@ -1,0 +1,15 @@
+function init(self)
+	gui.set_render_order(3)
+	self.lives = 2
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash('lost_life') then 
+		self.lives = self.lives - 1
+		if self.lives == 1 then 
+			gui.set_visible(gui.get_node('life2'), false)
+		elseif self.lives == 0 then 
+			gui.set_visible(gui.get_node('life1'), false)
+		end
+	end
+end

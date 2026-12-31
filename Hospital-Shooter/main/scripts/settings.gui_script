@@ -1,0 +1,81 @@
+require 'main.scripts.luamodules.sound'
+require 'main.scripts.luamodules.popup'
+
+function init(self)
+	hide(gui.get_node('rootnode'))
+	-- on initialisation is nil, when game starts it is default as true in sound.script then sent immediately to this script 
+	self.music = nil
+	self.sfx = nil 
+end
+
+function final(self)
+-- send self.music and self.sfx to the sound script to save when the collection unloads/screen changes
+	msg.post('proxy:/sound#sound', 'sound_states', {music = self.music, sfx = self.sfx})
+end
+
+function on_message(self, message_id, message, sender)
+-- show when settings button is clicked
+	if message_id == hash('show_settings') then
+		show(gui.get_node('rootnode'))
+
+	elseif message_id == hash('returned_sound_states') then
+		self.music = message.music 
+		self.sfx = message.sfx 
+-- if self.sfx is false set sprite 
+		if self.sfx == false then 
+			gui.play_flipbook(gui.get_node('toggleSFX'), 'squareBorder')
+		end
+	end
+end
+
+function on_input(self, action_id, action)
+	if action_id == hash('touch') and action.pressed then
+
+		local goBackButton = gui.get_node('goBackButton')
+		local toggleMusic = gui.get_node('toggleMusic')
+		local toggleSFX = gui.get_node('toggleSFX')
+
+		if gui.pick_node(goBackButton, action.x, action.y) then
+			play_sound('click')
+			hide(gui.get_node('rootnode'))
+			msg.post('menugui#menugui', 'hid_settings')
+		-- buttons 
+
+		elseif gui.pick_node(toggleMusic, action.x, action.y) then
+			play_sound('click')
+			--print('toggleMusic clicked')
+			
+			if self.music == true then 
+				self.music = false
+				gui.play_flipbook(toggleMusic, 'squareBorder')
+				sound.set_group_gain('music', 0)
+			elseif self.music == false then 
+				self.music = true 
+				gui.play_flipbook(toggleMusic, 'crossedBorder')
+				sound.set_group_gain('music', 1)
+			end
+		elseif gui.pick_node(toggleSFX, action.x, action.y) then
+			play_sound('click')
+			--print('toggleSFX clicked')
+			if self.sfx == true then 
+				self.sfx = false
+				gui.play_flipbook(toggleSFX, 'squareBorder')
+				sound.set_group_gain('sfx', 0)
+			elseif self.sfx == false then 
+				self.sfx = true
+				gui.play_flipbook(toggleSFX, 'crossedBorder')
+				sound.set_group_gain('sfx', 1)
+				
+			end
+		end
+	end
+end
+
+function update(self, dt)
+-- dont remove
+	if self.music == false then
+		gui.play_flipbook(gui.get_node('toggleMusic'), 'squareBorder')
+	elseif self.sfx == false then
+		gui.play_flipbook(gui.get_node('toggleSFX'), 'squareBorder')
+	end	
+end

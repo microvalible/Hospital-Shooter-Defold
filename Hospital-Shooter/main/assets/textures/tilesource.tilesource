@@ -1,0 +1,31 @@
+image: "/main/assets/images/level/smalltilemap.png"
+tile_width: 32
+tile_height: 32
+collision: "/main/assets/images/level/smalltilemap.png"
+convex_hulls {
+  index: 0
+  count: 4
+  collision_group: ""
+}
+convex_hulls {
+  index: 4
+  count: 4
+  collision_group: "walls"
+}
+convex_hulls {
+  index: 8
+  count: 4
+  collision_group: "walls"
+}
+convex_hulls {
+  index: 12
+  count: 4
+  collision_group: ""
+}
+collision_groups: "walls"
+animations {
+  id: "anim"
+  start_tile: 1
+  end_tile: 1
+}
+extrude_borders: 2

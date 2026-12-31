@@ -1,0 +1,206 @@
+script: "/main/scripts/settings.gui_script"
+fonts {
+  name: "leander"
+  font: "/main/assets/fonts/leander.font"
+}
+fonts {
+  name: "butler"
+  font: "/main/assets/fonts/butler.font"
+}
+textures {
+  name: "gui"
+  texture: "/main/assets/textures/gui.atlas"
+}
+nodes {
+  position {
+    x: 479.0
+    y: 320.0
+  }
+  scale {
+    x: 4.823828
+    y: 6.416975
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    y: 6.700977
+  }
+  scale {
+    x: 0.617209
+    y: 0.685201
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "background"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 37.071423
+  }
+  scale {
+    x: 0.208895
+    y: 0.16263
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Settings\n"
+  ""
+  font: "leander"
+  id: "settings"
+  parent: "background"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: -92.70112
+    y: 18.421995
+  }
+  scale {
+    x: 0.172143
+    y: 0.143979
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "toggle music?\n"
+  ""
+  font: "leander"
+  id: "text1"
+  pivot: PIVOT_W
+  parent: "background"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: -92.70112
+    y: -7.050395
+  }
+  scale {
+    x: 0.172143
+    y: 0.143979
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "toggle sound effects?\n"
+  ""
+  font: "leander"
+  id: "text2"
+  pivot: PIVOT_W
+  parent: "background"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: -34.284065
+  }
+  scale {
+    x: 0.617209
+    y: 0.095566
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "goBackButton"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -6.522682
+  }
+  scale {
+    x: 0.145054
+    y: 0.893935
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "RETURN\n"
+  ""
+  font: "leander"
+  id: "text"
+  parent: "goBackButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 48.50919
+    y: 19.479584
+  }
+  scale {
+    x: 0.016552
+    y: 0.012128
+  }
+  type: TYPE_BOX
+  texture: "gui/crossedBorder"
+  id: "toggleMusic"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 48.50919
+    y: 2.337551
+  }
+  scale {
+    x: 0.016552
+    y: 0.012128
+  }
+  type: TYPE_BOX
+  texture: "gui/crossedBorder"
+  id: "toggleSFX"
+  parent: "rootnode"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+layers {
+  name: "background"
+}
+layers {
+  name: "button"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

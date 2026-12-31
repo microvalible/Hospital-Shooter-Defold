@@ -1,0 +1,56 @@
+require 'main.scripts.luamodules.sound'
+local collection = require 'main.scripts.luamodules.current_collection'
+
+function init(self)
+	collection.current_collection = 'levelselection'
+	msg.post('.', 'acquire_input_focus')
+	self.level_picked = nil
+end
+
+local function change_colour(self, button)
+	if self.level_picked == nil then
+		gui.set_color(button,vmath.vector4(0.7, 0.7, 0.7, 1))
+	else
+		gui.set_color(gui.get_node('level'.. tostring(self.level_picked) .. 'Button'), vmath.vector4(0,0,0,1))
+		gui.set_color(button,vmath.vector4(0.7, 0.7, 0.7, 1))
+	end
+end
+
+function on_input(self, action_id, action)
+	if action_id == hash('touch') and action.pressed then
+		local goBackButton = gui.get_node('goBackButton')
+		local playButton = gui.get_node('playButton')
+		local level1Button = gui.get_node('level1Button')
+		local level2Button = gui.get_node('level2Button')
+		local level3Button = gui.get_node('level3Button')
+
+		if gui.pick_node(goBackButton, action.x, action.y) then
+			play_sound('click')
+			msg.post('proxy:/controller#controller', 'show_menu')
+
+		elseif gui.pick_node(level1Button, action.x, action.y) then
+			play_sound('click')
+			change_colour(self, level1Button)
+			self.level_picked = 1
+		
+		elseif gui.pick_node(level2Button, action.x, action.y) then
+			play_sound('click')
+			change_colour(self, level2Button)
+			self.level_picked = 2
+		elseif gui.pick_node(level3Button, action.x, action.y) then
+			play_sound('click')
+			change_colour(self, level3Button)
+			self.level_picked = 3
+
+		elseif gui.pick_node(playButton, action.x, action.y) then
+			if self.level_picked == nil then 
+				play_sound('click')
+				print('no level selected')
+			else
+				play_sound('click')
+				msg.post('proxy:/controller#controller', 'show_level'.. tostring(self.level_picked))
+				collection.current_collection = 'level_' .. tostring(self.level_picked)
+			end
+		end
+	end
+end

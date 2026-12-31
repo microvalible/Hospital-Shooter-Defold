@@ -1,0 +1,7 @@
+images {
+  image: "/main/assets/images/level/ammopack.png"
+}
+images {
+  image: "/main/assets/images/level/medkiy.png"
+}
+extrude_borders: 2

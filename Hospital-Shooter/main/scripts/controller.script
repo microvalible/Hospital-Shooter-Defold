@@ -1,0 +1,61 @@
+local function show(self, proxy)
+	if self.currentproxy then 
+		msg.post(self.currentproxy,'unload')
+		self.currentproxy = nil
+	end
+	msg.post(proxy, 'async_load')
+end
+
+function init(self)
+	print('controller loaded')
+	msg.post('.', 'acquire_input_focus')
+	self.currentproxy = nil
+	msg.post('#', 'show_menu')
+end
+
+
+function on_message(self, message_id, message, sender)
+	-- menu
+	if message_id == hash('show_menu') then
+		show(self, '#menuproxy')
+
+	-- level selection
+	elseif message_id == hash('show_levelselection') then
+		show(self, '#levelselectionproxy')
+
+	-- levels
+	elseif message_id == hash('show_level1') then 
+		show(self, '#level1proxy')
+	elseif message_id == hash('show_level2') then 
+		show(self, '#level2proxy')
+	elseif message_id == hash('show_level3') then 
+		show(self, '#level3proxy')
+	elseif message_id == hash('show_level1p2') then
+		show(self, '#level1p2_proxy')
+	elseif message_id == hash('show_level2p2') then
+		show(self, '#level2p2_proxy')
+	elseif message_id == hash('show_level3p2') then
+		show(self, '#level3p2_proxy')
+
+	elseif message_id == hash('show_game_over') then 
+		show(self, '#game_over_proxy')
+	elseif message_id == hash('show_win_screen') then 
+		show(self, '#win_screen_proxy')
+
+	elseif message_id == hash('proxy_loaded') then
+		self.currentproxy = sender
+		
+		print(sender, 'loaded')
+		msg.post(sender, 'enable')
+		
+		-- settings 
+		if tostring(self.currentproxy) == 'url: [proxy:/controller#menuproxy]' then
+			msg.post('sound#sound', 'menu_enabled')
+-- pause
+		elseif tostring(self.currentproxy) == 'url: [proxy:/controller#level1proxy]' then
+			msg.post('level1:/pause#pause', 'proxy', { current_proxy = self.currentproxy })
+		elseif tostring(self.currentproxy) == 'url: [proxy:/controller#level1p2_proxy]' then
+			msg.post('level1p2:/pause#pause', 'proxy', { current_proxy = self.currentproxy })
+		end
+	end
+end
