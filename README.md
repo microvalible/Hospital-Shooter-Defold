@@ -20,10 +20,13 @@ Use a medkit or ammo pack  -    E\
 Pause    -                      Escape or the pause button\
 
 ## Installation and running the game.
+### Method 1 
 1. Install Defold
 2. Clone this repository and open `game.project` in Defold.
 3. Choose *Project > Build*
 
+### Method 2 
+Use the MacOS or Windows executable after cloning the repository.
 
 To see more, and the full documentation of my project see [here](Coursework_Report.pdf)
 
