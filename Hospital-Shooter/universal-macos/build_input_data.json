@@ -1,0 +1,17 @@
+{
+  "bob_arguments" : {
+    "sha1" : "6e41e89fcfe6b560631b4387edbe3740c398f73c",
+    "version" : "1.14.2",
+    "timestamp" : "2026-12-11 10:31:38"
+  },
+  "defold_sdk" : "6e41e89fcfe6b560631b4387edbe3740c398f73c",
+  "dependencies" : [ {
+    "url" : "https://github.com/subsoap/defos/archive/refs/tags/v2.8.4.zip",
+    "commit-sha1" : "341391f95745c426fd1309c8bf850d4c7aba4bcc",
+    "payload-sha1" : "1f0cc5bb997abc14873afc286d77b26073ae278e"
+  }, {
+    "url" : "https://github.com/selimanac/defold-astar/archive/refs/heads/master.zip",
+    "commit-sha1" : "1471c5445b0c0376bd23c377e8ef8d84e52b43bf",
+    "payload-sha1" : "986289082568d34cff0d45d22d528c9222b784a9"
+  } ]
+}
