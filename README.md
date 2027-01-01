@@ -21,7 +21,7 @@ Pause    -                      Escape or the pause button\
 
 ## Installation and running the game.
 1. Install Defold
-2. Clone this repository and open game.project in Defold.
+2. Clone this repository and open `game.project` in Defold.
 3. Choose *Project > Build*
 
 
